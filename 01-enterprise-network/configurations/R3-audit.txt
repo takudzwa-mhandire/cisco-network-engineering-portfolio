@@ -1,0 +1,37 @@
+hostname R3
+!
+interface GigabitEthernet0/0
+ ip address 12.1.1.14 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 12.1.1.10 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2.99
+ encapsulation dot1Q 99 native
+ no ip address
+!
+interface GigabitEthernet0/2.50
+ encapsulation dot1Q 50
+ ip address 192.168.1.129 255.255.255.224
+ ip helper-address 12.1.1.1
+!
+interface GigabitEthernet0/2.60
+ encapsulation dot1Q 60
+ ip address 192.168.1.161 255.255.255.224
+ ip helper-address 12.1.1.1
+!
+router ospf 1
+ log-adjacency-changes
+ network 12.1.1.0 0.0.0.15 area 0
+ network 192.168.1.128 0.0.0.63 area 0
+!
+end
